@@ -1,0 +1,21 @@
+@AbapCatalog.sqlViewName: 'ZISALESORDERI'
+@AccessControl.authorizationCheck: #CHECK
+@EndUserText.label: 'Sales Order Item - Interface View'
+@Metadata.ignorePropagatedAnnotations: true
+define view entity ZI_SalesOrderItem
+  as select from zsalesorderi
+  association to parent ZI_SalesOrder as _SalesOrder on $projection.SalesOrderId = _SalesOrder.SalesOrderId
+{
+  key salesorderid as SalesOrderId,
+  key itemid       as ItemId,
+      itemno       as ItemNo,
+      productid    as ProductId,
+      quantity     as Quantity,
+      unit         as Unit,
+      price        as Price,
+      currency     as Currency,
+      @Semantics.systemDateTime.lastChangedAt: true
+      locallastchanged as LocalLastChanged,
+
+      _SalesOrder
+}

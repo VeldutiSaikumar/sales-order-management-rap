@@ -1,0 +1,18 @@
+@AccessControl.authorizationCheck: #CHECK
+@EndUserText.label: 'Sales Order Item - Projection View'
+@Metadata.allowExtensions: true
+define view entity ZC_SalesOrderItem
+  as projection on ZI_SalesOrderItem
+{
+  key SalesOrderId,
+  key ItemId,
+      ItemNo,
+      ProductId,
+      Quantity,
+      Unit,
+      Price,
+      Currency,
+      LocalLastChanged,
+
+      association to parent ZC_SalesOrder as _SalesOrder = redirected _SalesOrder
+}

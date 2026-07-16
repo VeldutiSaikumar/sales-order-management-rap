@@ -1,0 +1,25 @@
+@Metadata.layer: #CORE
+annotate view ZC_SalesOrderItem with
+{
+  @UI.lineItem: [ { position: 10 } ]
+  @UI.identification: [ { position: 10 } ]
+  ItemNo;
+
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.identification: [ { position: 20 } ]
+  @UI.selectionField: [ { position: 10 } ]
+  ProductId;
+
+  @UI.lineItem: [ { position: 30 } ]
+  @UI.identification: [ { position: 20 } ]
+  Quantity;
+
+  Unit;
+
+  @UI.lineItem: [ { position: 40 } ]
+  @UI.identification: [ { position: 30 } ]
+  @Semantics.amount.currencyCode: 'Currency'
+  Price;
+
+  Currency;
+}

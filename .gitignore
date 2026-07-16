@@ -1,0 +1,13 @@
+# Eclipse / ADT
+.project
+.settings/
+.metadata/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp

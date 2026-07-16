@@ -1,0 +1,5 @@
+@EndUserText.label: 'Sales Order Management Service'
+define service ZSD_SALES_ORDER_MGMT {
+  expose ZC_SalesOrder as SalesOrder;
+  expose ZC_SalesOrderItem as SalesOrderItem;
+}

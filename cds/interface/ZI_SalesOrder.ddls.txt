@@ -1,0 +1,24 @@
+@AbapCatalog.sqlViewName: 'ZISALESORDER'
+@AccessControl.authorizationCheck: #CHECK
+@EndUserText.label: 'Sales Order - Interface View'
+@Metadata.ignorePropagatedAnnotations: true
+define root view entity ZI_SalesOrder
+  as select from zsalesorderh
+  composition [0..*] of ZI_SalesOrderItem as _Item
+{
+  key salesorderid as SalesOrderId,
+      soid         as SalesOrderNo,
+      customerid   as CustomerId,
+      orderdate    as OrderDate,
+      netamount    as NetAmount,
+      currency     as Currency,
+      orderstatus  as OrderStatus,
+      createdby    as CreatedBy,
+      createdat    as CreatedAt,
+      lastchangedby as LastChangedBy,
+      lastchangedat as LastChangedAt,
+      @Semantics.systemDateTime.lastChangedAt: true
+      locallastchanged as LocalLastChanged,
+
+      _Item
+}

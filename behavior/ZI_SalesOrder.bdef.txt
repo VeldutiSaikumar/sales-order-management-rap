@@ -1,0 +1,61 @@
+managed implementation in class zbp_i_salesorder unique;
+strict ( 2 );
+
+define behavior for ZI_SalesOrder alias SalesOrder
+persistent table zsalesorderh
+lock master
+authorization master ( instance )
+etag master LocalLastChanged
+{
+  create;
+  update;
+  delete;
+
+  association _Item { create; }
+
+  validation validateCustomer on save { field CustomerId; }
+  determination calculateNetAmount on save { field Quantity, Price; }
+
+  mapping for zsalesorderh
+  {
+    SalesOrderId     = salesorderid;
+    SalesOrderNo     = soid;
+    CustomerId       = customerid;
+    OrderDate        = orderdate;
+    NetAmount        = netamount;
+    Currency         = currency;
+    OrderStatus      = orderstatus;
+    CreatedBy        = createdby;
+    CreatedAt        = createdat;
+    LastChangedBy    = lastchangedby;
+    LastChangedAt    = lastchangedat;
+    LocalLastChanged = locallastchanged;
+  }
+}
+
+define behavior for ZI_SalesOrderItem alias Item
+persistent table zsalesorderi
+lock dependent by _SalesOrder
+authorization dependent by _SalesOrder
+etag dependent by _SalesOrder
+{
+  update;
+  delete;
+
+  field ( readonly ) SalesOrderId;
+
+  association _SalesOrder { with draft; }
+
+  mapping for zsalesorderi
+  {
+    SalesOrderId     = salesorderid;
+    ItemId           = itemid;
+    ItemNo           = itemno;
+    ProductId        = productid;
+    Quantity         = quantity;
+    Unit             = unit;
+    Price            = price;
+    Currency         = currency;
+    LocalLastChanged = locallastchanged;
+  }
+}

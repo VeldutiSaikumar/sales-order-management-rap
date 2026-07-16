@@ -1,0 +1,22 @@
+@AccessControl.authorizationCheck: #CHECK
+@EndUserText.label: 'Sales Order - Projection View'
+@Metadata.allowExtensions: true
+@ObjectModel.semanticKey: ['SalesOrderNo']
+define root view entity ZC_SalesOrder
+  as projection on ZI_SalesOrder
+{
+  key SalesOrderId,
+      SalesOrderNo,
+      CustomerId,
+      OrderDate,
+      NetAmount,
+      Currency,
+      OrderStatus,
+      CreatedBy,
+      CreatedAt,
+      LastChangedBy,
+      LastChangedAt,
+      LocalLastChanged,
+
+      composition [0..*] of _Item : redirected to composition child ZC_SalesOrderItem
+}

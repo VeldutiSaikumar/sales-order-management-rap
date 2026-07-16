@@ -1,0 +1,17 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_SalesOrder alias SalesOrder
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _Item { create; }
+}
+
+define behavior for ZC_SalesOrderItem alias Item
+{
+  use update;
+  use delete;
+}

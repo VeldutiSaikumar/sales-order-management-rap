@@ -1,0 +1,17 @@
+@EndUserText.label : 'Sales Order Item'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zsalesorderi {
+  key client       : abap.clnt not null;
+  key salesorderid : sysuuid_x16 not null;
+  key itemid       : sysuuid_x16 not null;
+  itemno           : abap.numc(4);
+  productid        : abap.char(10);
+  quantity         : abap.quan(13,3);
+  unit             : abap.unit(3);
+  price            : abap.curr(15,2);
+  currency         : abap.cuky;
+  locallastchanged : abap.char(16);
+}

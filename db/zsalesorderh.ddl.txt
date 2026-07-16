@@ -1,0 +1,20 @@
+@EndUserText.label : 'Sales Order Header'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zsalesorderh {
+  key client       : abap.clnt not null;
+  key salesorderid : sysuuid_x16 not null;
+  soid             : abap.numc(10);
+  customerid       : abap.char(10);
+  orderdate        : abap.dats;
+  netamount        : abap.curr(15,2);
+  currency         : abap.cuky;
+  orderstatus      : abap.char(1);
+  createdby        : abap.char(12);
+  createdat        : timestampl;
+  lastchangedby    : abap.char(12);
+  lastchangedat    : timestampl;
+  locallastchanged : abap.char(16);
+}
